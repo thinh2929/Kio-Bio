@@ -1,65 +1,161 @@
-import Image from "next/image";
+import React from "react";
+import {
+  SiYoutube,
+  SiFacebook,
+  SiDiscord,
+  SiTiktok,
+  SiRoblox,
+} from "react-icons/si"; // Dùng Simple Icons cho chuẩn brand
 
-export default function Home() {
+export default function BioPage() {
+  const socialLinks = [
+    {
+      id: 1,
+      name: "YouTube",
+      icon: <SiYoutube />,
+      url: "https://www.youtube.com/@NAThinh17",
+      color: "hover:border-red-500",
+      iconColor: "text-red-500",
+      desc: "Subcribe để xem clip mới nhất",
+    },
+    {
+      id: 2,
+      name: "TikTok",
+      icon: <SiTiktok />,
+      url: "https://www.tiktok.com/@nathinh17",
+      color: "hover:border-purple-500",
+      iconColor: "text-white",
+      desc: "Xem clip ngắn mỗi ngày",
+    },
+    {
+      id: 3,
+      name: "Discord",
+      icon: <SiDiscord />,
+      url: "https://discord.com/invite/Kh9FQpnzBf",
+      color: "hover:border-indigo-500",
+      iconColor: "text-indigo-500",
+      desc: "Tham gia lớp học bất ổn",
+    },
+    {
+      id: 4,
+      name: "Zypage",
+      icon: "/zypage-logo.png",
+      url: "https://zypage.com/nathinh",
+      color: "hover:border-indigo-500",
+      iconColor: "text-indigo-500",
+      desc: "Donate cho NA Thinh qua Zypage",
+    },
+    {
+      id: 5,
+      name: "Facebook",
+      icon: <SiFacebook />,
+      url: "https://www.facebook.com/NAThinh18",
+      color: "hover:border-blue-600",
+      iconColor: "text-blue-600",
+      desc: "Kết bạn giao lưu cùng mình",
+    },
+
+    {
+      id: 6,
+      name: "NA Thinh Blog",
+      icon: "/na-white.png",
+      url: "#",
+      color: "hover:border-gray-400",
+      iconColor: "text-cyan-400",
+      desc: "Tham gia cộng đồng NA Thinh",
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="relative h-screen w-full bg-[#08090a] font-sans text-white flex justify-center overflow-hidden">
+      {/* 🎥 VIDEO BACKGROUND */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/bg-anime.mp4" type="video/mp4" />
+          Trình duyệt của bạn không hỗ trợ video.
+        </video>
+        {/* Lớp phủ (Overlay) để làm tối video, giúp chữ dễ đọc hơn */}
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-[0px]"></div>
+      </div>
+
+      {/* 🟢 Hiệu ứng Hào quang nền (Glow Background) */}
+      <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none" />
+
+      <div
+        className="elite-scroll-bar relative px-20 py-10 z-10 h-full w-fit flex flex-col items-center"
+      >
+        {/* 👤 Avatar Section */}
+        <header className="mb-10 text-center">
+          <div className="relative w-28 h-28 mx-auto mb-5">
+            <div className="w-full h-full rounded-full border-2 border-cyan-400 p-1 bg-[#08090a] shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+              <img
+                src="/yt-avatar.jpg"
+                alt="Avatar"
+                className="w-full h-full rounded-full object-cover"
+              />
+            </div>
+            {/* Online Status Dot */}
+            <span className="absolute bottom-2 right-2 w-5 h-5 bg-green-500 border-4 border-[#08090a] rounded-full animate-pulse" />
+          </div>
+
+          <h1 className="text-3xl font-black tracking-tighter uppercase italic">
+            NA
+            <span className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]">
+              Thinh
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-gray-400 text-sm font-medium mt-2 tracking-widest uppercase">
+            Animator // Developer // Gamer
           </p>
+        </header>
+
+        {/* 🔗 Links Section */}
+        <div className="w-100 space-y-4">
+          {socialLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.url}
+              target="_blank"
+              className={`group flex items-center p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md transition-all duration-300 hover:scale-[1.03] hover:bg-white/10 ${link.color}`}
+            >
+              {/* 🖼️ Kiểm tra nếu icon là chuỗi (đường dẫn ảnh) thì dùng thẻ img, ngược lại dùng Icon Component */}
+              <div
+                className={`text-2xl mr-4 transition-transform duration-300 group-hover:rotate-[-12deg] group-hover:scale-125 flex-shrink-0 ${link.iconColor}`}
+              >
+                {typeof link.icon === "string" ? (
+                  <img
+                    src={link.icon}
+                    alt={link.name}
+                    className="w-7 h-7 object-contain"
+                  />
+                ) : (
+                  link.icon
+                )}
+              </div>
+
+              <div className="flex-1 text-left">
+                <span className="block font-bold text-lg">{link.name}</span>
+                <span className="block text-gray-500 text-xs">{link.desc}</span>
+              </div>
+
+              <div className="text-gray-600 group-hover:text-white group-hover:translate-x-1 transition-all">
+                ➔
+              </div>
+            </a>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        {/* 🏁 Footer */}
+        <footer className="mt-16 text-white-700 text-[10px] font-bold tracking-[0.2em] uppercase">
+          © 2026 Powered by NA Thinh
+        </footer>
+      </div>
     </div>
   );
 }

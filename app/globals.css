@@ -24,3 +24,42 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Tùy chỉnh cho Firefox */
+.elite-scroll-bar {
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #00f2ff rgba(8, 9, 10, 0.5);
+}
+/* Tùy chỉnh thanh cuộn cho Chrome, Safari và Edge */
+/* 1. Đảm bảo track trong suốt hoàn toàn */
+.elite-scroll-bar::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+/* 2. Tùy chỉnh tay nắm (Thumb) */
+.elite-scroll-bar::-webkit-scrollbar-thumb {
+  /* Gradient màu Anime */
+  background: linear-gradient(to bottom, #00f2ff, #ff007a);
+  background-clip: padding-box; /* QUAN TRỌNG: Để border không đè lên màu gradient */
+  
+  border-radius: 20px;
+  
+  /* MẸO LÀM NGẮN: Tăng border top và bottom lên cao */
+  /* Số 100px càng lớn thì thanh cuộn hiển thị càng ngắn lại */
+  border-top: 100px solid transparent; 
+  border-bottom: 100px solid transparent;
+  
+  /* Giữ độ mỏng cho chiều ngang */
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+}
+
+/* 3. Hiệu ứng Hover */
+.elite-scroll-bar::-webkit-scrollbar-thumb:hover {
+  background: #00f2ff;
+  background-clip: padding-box; /* Giữ nguyên độ ngắn khi hover */
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.8);
+  cursor: pointer;
+}
+
